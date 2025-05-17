@@ -1,6 +1,6 @@
 ## Associate a public key while creating a new project
 
-Call POST "/projects" endpoint by specifying the name and the public key.
+Using [curl](https://curl.se), call POST "/projects" endpoint by specifying the name and the public key.
 
 ```bash
 curl -X 'POST' \
