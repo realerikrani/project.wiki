@@ -15,7 +15,7 @@ curl -X 'POST' \
 
 ## Associate a public key with an existing project
 
-Call POST "/keys" endpoint by specifying the new additional public key. The project id is specified in the [payload of generated private key JWT](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-Generate-Private-Key-JWT).
+Call POST "/keys" endpoint by specifying the new additional public key. The project id is specified in the payload of [generated private key JWT](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-Generate-Private-Key-JWT).
 
 ```bash
 curl -X 'POST' \
