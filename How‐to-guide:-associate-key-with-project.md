@@ -1,16 +1,16 @@
 ## Associate a public key while creating a new project
 
-Using [curl](https://curl.se), call POST "/projects" endpoint by specifying the name and the public key.
+0. Save your host, path to the public key PEM-file and project name to `conf.txt`.
+```txt
+variable host=http://127.0.0.1:8080
+expand-variable publicKey@pubkey.pem
+header = "Content-Type: application/json"
+expand-json "{\"public_key\": \"{{publicKey:json}}\", \"name\": \"Demo project name\"}"
+```
+1. Using [curl](https://curl.se), call POST "/projects" endpoint by specifying the name and the public key.
 
 ```bash
-curl -X 'POST' \
-  'http://127.0.0.1:8080/projects' \
-  -H 'accept: application/json' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "name": "Demo project name",
-  "public_key": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAsvR+VD8JDZaxFVXSWF1M\nL0lvjX+QmZ6FWkc6or+97oF6Ajbq9+O0xBsLG4i+KLtsDcU9lwKJYBUDCcFO5ThF\neuGagOaWqQngzRKo3BowA8zYza6EwNs4x026WX65t0BUW8Jnqu0Fp3BzFQlDxyAO\niQFKXCaI1KX9Z0wBh3kwITW71BMJR+LklJWNUu3uHcP1QOe8GC7X8z9YAgB3RZZP\nZwwX6Ld7yqZjCiyWTFJ6x3wGPS6VpEqbKZ1rbtOHhjtAGpvHs+MATfTRMyewWgBB\nQuYTlPFfG2Zu2wpncggEiGWxjQiQAna0F50fpDzV6j9AW30bBgYB/hIZeNmlRt76\nKkLO2FCCDc2PEsVq0Ocn3Ti1sXV2T3wxujKLRpkCC+1xWK8lkXt/5vCCWb9N7Y+L\nVbZjb/lwduQgk6wKWhrksUPkCIouPHSYKLLcHEtKpV4pV5oiSdLCl8YHCODEnEEG\n30UeIUdel+SyenyKQDoqrSPphuhYUU3d8RVszvgKnbam2WkL6cFcww9vxlFxjQVI\nZfBj7nz6xaeqf5ZVj8otchQm7yuvrHCwXD2tPrshDLwHMOxar06OkfdTHa5Elvyv\np7bhhFHlngXMFieHael06/anSPDmwr826/Rm+4Ouabe3snKht5rqsXGDgl+nq80m\nx9wRLk0gNffRFPoeu5ecSycCAwEAAQ==\n-----END PUBLIC KEY-----"
-}'
+curl -K conf.txt --expand-url "{{host}}/projects"
 ```
 
 ## Associate a public key with an existing project
