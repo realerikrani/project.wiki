@@ -4,6 +4,7 @@
     * [Copy public key as one line](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-copy-public-key-as-one-line)
     * [Associate a key with a project](https://github.com/realerikrani/project/wiki/How%E2%80%90to-guide:-associate-key-with-project)
     * [Generate private key JWT](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-Generate-Private-Key-JWT)
+    * [Use private key JWT with protected endpoints](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-use-private-key-JWT-with-protected-endpoints)
 * Reference
     * [API](https://github.com/realerikrani/project/wiki/Reference:-API)
 * Explanation
