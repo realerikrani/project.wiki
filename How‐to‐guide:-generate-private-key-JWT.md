@@ -1,6 +1,6 @@
 0. [Associate](https://github.com/realerikrani/project/wiki/How%E2%80%90to-guide:-associate-key-with-project) the public key [generated earlier](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-generate-RSA-key-pair) with a project.
 1. Create a python virtual environment.
-2. Install external library 
+2. Install external library [PyJWT](https://pyjwt.readthedocs.io/en/stable/installation.html#cryptographic-dependencies-optional) with [Cryptography](https://cryptography.io/en/latest)
 ```bash
 pip install "PyJWT[crypto]"
 ```
