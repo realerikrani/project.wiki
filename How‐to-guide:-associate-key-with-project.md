@@ -27,5 +27,5 @@ expand-json "{\"public_key\": \"{{publicKeyNew:json}}\"}"
 1. Call POST "/keys" endpoint by specifying the new additional public key. The project id is specified in the payload of [generated private key JWT](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-Generate-Private-Key-JWT).
 
 ```bash
-curl -K conf4.txt --expand-url "{{host}}/keys"
+curl -K conf.txt --expand-url "{{host}}/keys"
 ```
