@@ -1,6 +1,9 @@
 0. [Associate](https://github.com/realerikrani/project/wiki/How%E2%80%90to-guide:-associate-key-with-project) the public key [generated earlier](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-generate-RSA-key-pair) with a project.
 1. Create a python virtual environment.
-2. Install external library `pip install "PyJWT[crypto]"`
+2. Install external library 
+```bash
+pip install "PyJWT[crypto]"
+```
 3. Create a Python file
 ```py
 from datetime import UTC, datetime, timedelta
