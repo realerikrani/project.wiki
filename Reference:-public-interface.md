@@ -5,10 +5,11 @@ from realerikrani.project import *  # Or specific item from below
 ```
 
 ## Project
-...
+The central class. Things people work on. Has a name and an ID.
 
 ## PublicKey
-...
+The class for associating a PEM-format public key with a project to verify the signatures of authorisation tokens that protected endpoints  require.
+
 
 ## register_project
 ...
