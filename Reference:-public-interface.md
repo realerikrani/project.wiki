@@ -12,7 +12,7 @@ The class for associating a PEM-format public key with a project to verify the s
 
 
 ## register_project
-...
+The function that takes in Flask app as an argument and returns it back with "/projects" and "/keys" blueprints, custom error handling and datetime-to-isoformat JSON fields converter.
 
 ## bearer_extractor
 ...
