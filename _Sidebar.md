@@ -7,4 +7,5 @@
     * [Use private key JWT with protected endpoints](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-use-private-key-JWT-with-protected-endpoints)
 * Reference
     * [API](https://github.com/realerikrani/project/wiki/Reference:-API)
+    * [Public interface](https://github.com/realerikrani/project/wiki/Reference:-public-interface)
 * Explanation
