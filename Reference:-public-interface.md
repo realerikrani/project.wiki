@@ -17,8 +17,8 @@ The function that takes in Flask app as an argument and returns it back with "/p
 ## bearer_extractor
 Contains two functions:
 
-- get_bearer: extracts from `request.headers` the authorization header's bearer token value 
-- protect: uses `get_bearer`, fetches the public key corresponding to the private signing key, then decodes the token while verifying the signature
+- `get_bearer`: extracts from `request.headers` the authorization header's bearer token value 
+- `protect`: uses `get_bearer`, fetches the public key corresponding to the private signing key, then decodes the token while verifying the signature
 
 ## payload_converter
 ...
