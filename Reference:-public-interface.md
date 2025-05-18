@@ -21,7 +21,9 @@ Contains two functions:
 - `protect`: uses `get_bearer`, fetches the public key corresponding to the private signing key, then decodes the token while verifying the signature
 
 ## payload_converter
-...
+
+- `to_page_size`: returns `"page_size"` value as int from its dictionary argument.
+- `to_page_size_and_data`: takes in a dictionary argument and returns a tuple of `"page_size"` value as int and a list of key-value tuples found after base64-decoding the `"page_token"` value.
 
 ## project_repo
 ...
