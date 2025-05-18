@@ -23,7 +23,7 @@ Contains two functions:
 ## payload_converter
 
 - `to_page_size`: returns `"page_size"` value as int from its dictionary argument.
-- `to_page_size_and_data`: takes in a dictionary argument and returns a tuple of `"page_size"` value as int and a list of key-value tuples found after base64-decoding the `"page_token"` value.
+- `to_page_size_and_data`: takes in a dictionary argument and returns a tuple of 1) `"page_size"` value as int and 2) a list of key-value tuples found after base64-decoding the `"page_token"` value.
 
 ## project_repo
 ...
