@@ -26,7 +26,15 @@ Contains two functions:
 - `to_page_size_and_data`: takes in a dictionary argument and returns a tuple of 1) `"page_size"` value as int and 2) a list of key-value tuples found after base64-decoding the `"page_token"` value.
 
 ## project_repo
-...
+
+- read_project(id: UUID) -> Project
+- delete_project(id: UUID) -> Project
+- create_project_with_key(name: str, pem: str) -> tuple[Project, PublicKey]
+- create_key(project_id: UUID, pem: str) -> PublicKey
+- read_key(id: UUID) -> PublicKey
+- read_first_keys(project_id: UUID, size: int) -> list[PublicKey]
+- read_next_keys(project_id: UUID, size: int, last_time: datetime) -> list[PublicKey]
+- delete_key(id: UUID, project_id: UUID) -> PublicKey
 
 ## project_service
 ...
