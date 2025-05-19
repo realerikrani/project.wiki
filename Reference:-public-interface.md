@@ -20,7 +20,7 @@ Contains two functions:
 
 - `protect() -> PublicKey`
 
-  Call this function to protect an endpoint. Uses `get_bearer`, fetches the public key corresponding to the private signing key, then decodes the token while verifying the signature, finally returns the used public key. The RS256 algorithm is used.
+  Call this function to protect an endpoint. Uses `get_bearer`, fetches the public key corresponding to the private signing key, then decodes the token while verifying the signature, finally returns the used public key. The RS256 asymmetric algorithm is used.
 - `get_bearer() -> str`
 
   Extracts the authorization header's bearer token value from `request.headers`
