@@ -12,18 +12,19 @@ The class for associating a PEM-format public key with a project to verify the s
 
 
 ## register_project
+`register_project(app: Flask) -> Flask`
 The function that takes in Flask app as an argument and returns it back with "/projects" and "/keys" blueprints, custom error handling and datetime-to-isoformat JSON fields converter.
 
 ## bearer_extractor
 Contains two functions:
 
-- `get_bearer`: extracts from `request.headers` the authorization header's bearer token value 
-- `protect`: uses `get_bearer`, fetches the public key corresponding to the private signing key, then decodes the token while verifying the signature
+- `get_bearer() -> str`: extracts the authorization header's bearer token value from `request.headers`
+- `protect() -> PublicKey`: uses `get_bearer`, fetches the public key corresponding to the private signing key, then decodes the token while verifying the signature
 
 ## payload_converter
 
-- `to_page_size`: returns `"page_size"` value as int from its dictionary argument.
-- `to_page_size_and_data`: takes in a dictionary argument and returns a tuple of 1) `"page_size"` value as int and 2) a list of key-value tuples found after base64-decoding the `"page_token"` value.
+- `to_page_size(data: dict) -> int | None`: returns `"page_size"` value as int from its dictionary argument.
+- `to_page_size_and_data(data: dict) -> tuple[int, list[tuple[str, Any]]] | None`: takes in a dictionary argument and returns a tuple of 1) `"page_size"` value as int and 2) a list of key-value tuples found after base64-decoding the `"page_token"` value.
 
 ## project_repo
 
@@ -35,6 +36,8 @@ Contains two functions:
 - read_first_keys(project_id: UUID, size: int) -> list[PublicKey]
 - read_next_keys(project_id: UUID, size: int, last_time: datetime) -> list[PublicKey]
 - delete_key(id: UUID, project_id: UUID) -> PublicKey
+- to_project(row: sqlite3.Row | None) -> Project
+- to_public_key(row: sqlite3.Row | None) -> PublicKey
 
 ## project_service
 ...
