@@ -18,29 +18,43 @@ The function that takes in Flask app as an argument and returns it back with "/p
 ## bearer_extractor
 Contains two functions:
 
-- `get_bearer() -> str`: extracts the authorization header's bearer token value from `request.headers`
-- `protect() -> PublicKey`: uses `get_bearer`, fetches the public key corresponding to the private signing key, then decodes the token while verifying the signature
+- `get_bearer() -> str`
+
+  Extracts the authorization header's bearer token value from `request.headers`
+- `protect() -> PublicKey`
+
+  Call this function to protect an endpoint. Uses `get_bearer`, fetches the public key corresponding to the private signing key, then decodes the token while verifying the signature, finally returns the used public key.
 
 ## payload_converter
 
-- `to_page_size(data: dict) -> int | None`: returns `"page_size"` value as int from its dictionary argument.
-- `to_page_size_and_data(data: dict) -> tuple[int, list[tuple[str, Any]]] | None`: takes in a dictionary argument and returns a tuple of 1) `"page_size"` value as int and 2) a list of key-value tuples found after base64-decoding the `"page_token"` value.
+- `to_page_size(data: dict) -> int | None`
+
+  Extracts `"page_size"` integer value from the data.
+- `to_page_size_and_data(data: dict) -> tuple[int, list[tuple[str, Any]]] | None`
+
+  Returns a tuple of 1) `"page_size"` value as int and 2) a list of key-value tuples found after base64-decoding the `"page_token"` value.
 
 ## project_repo
 
-- read_project(id: UUID) -> Project
-- delete_project(id: UUID) -> Project
-- create_project_with_key(name: str, pem: str) -> tuple[Project, PublicKey]
-- create_key(project_id: UUID, pem: str) -> PublicKey
-- read_key(id: UUID) -> PublicKey
-- read_first_keys(project_id: UUID, size: int) -> list[PublicKey]
-- read_next_keys(project_id: UUID, size: int, last_time: datetime) -> list[PublicKey]
-- delete_key(id: UUID, project_id: UUID) -> PublicKey
-- to_project(row: sqlite3.Row | None) -> Project
-- to_public_key(row: sqlite3.Row | None) -> PublicKey
+- `read_project(id: UUID) -> Project`
+- `delete_project(id: UUID) -> Project`
+- `create_project_with_key(name: str, pem: str) -> tuple[Project, PublicKey]`
+- `create_key(project_id: UUID, pem: str) -> PublicKey`
+- `read_key(id: UUID) -> PublicKey`
+- `read_first_keys(project_id: UUID, size: int) -> list[PublicKey]`
+- `read_next_keys(project_id: UUID, size: int, last_time: datetime) -> list[PublicKey]`
+- `delete_key(id: UUID, project_id: UUID) -> PublicKey`
+- `to_project(row: sqlite3.Row | None) -> Project`
+- `to_public_key(row: sqlite3.Row | None) -> PublicKey`
 
 ## project_service
-...
+
+- `read_keys(project_id: UUID, page_size: int, data: list[tuple[str, Any]]) -> tuple[list[PublicKey], list[tuple[str, Any]] | None]`
+Returns list of keys and next page's token data if there exists a next page
+- `read_key_by_token(token: str) -> PublicKey`
+- `create_key(project_id: UUID, pem: str) -> PublicKey`
+- `create_project_with_key(name: str, pem: str) -> tuple[Project, PublicKey]`
+- `validate_public_key(pem_data: str) -> None`
 
 ## ProjectError
 ...
