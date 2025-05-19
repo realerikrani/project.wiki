@@ -18,12 +18,12 @@ The function that takes in Flask app as an argument and returns it back with "/p
 ## bearer_extractor
 Contains two functions:
 
+- `protect() -> PublicKey`
+
+  Call this function to protect an endpoint. Uses `get_bearer`, fetches the public key corresponding to the private signing key, then decodes the token while verifying the signature, finally returns the used public key. The RS256 algorithm is used.
 - `get_bearer() -> str`
 
   Extracts the authorization header's bearer token value from `request.headers`
-- `protect() -> PublicKey`
-
-  Call this function to protect an endpoint. Uses `get_bearer`, fetches the public key corresponding to the private signing key, then decodes the token while verifying the signature, finally returns the used public key.
 
 ## payload_converter
 
@@ -50,7 +50,8 @@ Contains two functions:
 ## project_service
 
 - `read_keys(project_id: UUID, page_size: int, data: list[tuple[str, Any]]) -> tuple[list[PublicKey], list[tuple[str, Any]] | None]`
-Returns list of keys and next page's token data if there exists a next page
+  
+  Returns list of keys and next page's token data if there exists a next page
 - `read_key_by_token(token: str) -> PublicKey`
 - `create_key(project_id: UUID, pem: str) -> PublicKey`
 - `create_project_with_key(name: str, pem: str) -> tuple[Project, PublicKey]`
