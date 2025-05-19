@@ -34,19 +34,6 @@ Contains two functions:
 
   Returns a tuple of 1) `"page_size"` value as int and 2) a list of key-value tuples found after base64-decoding the `"page_token"` value.
 
-## project_repo
-
-- `read_project(id: UUID) -> Project`
-- `delete_project(id: UUID) -> Project`
-- `create_project_with_key(name: str, pem: str) -> tuple[Project, PublicKey]`
-- `create_key(project_id: UUID, pem: str) -> PublicKey`
-- `read_key(id: UUID) -> PublicKey`
-- `read_first_keys(project_id: UUID, size: int) -> list[PublicKey]`
-- `read_next_keys(project_id: UUID, size: int, last_time: datetime) -> list[PublicKey]`
-- `delete_key(id: UUID, project_id: UUID) -> PublicKey`
-- `to_project(row: sqlite3.Row | None) -> Project`
-- `to_public_key(row: sqlite3.Row | None) -> PublicKey`
-
 ## project_service
 
 - `read_keys(project_id: UUID, page_size: int, data: list[tuple[str, Any]]) -> tuple[list[PublicKey], list[tuple[str, Any]] | None]`
@@ -62,6 +49,7 @@ Contains two functions:
 
   - Raises `PublicKeyDuplicateError`: If PEM is already used.
   - Raises `PublicKeyInvalidError` for invalid key.
+  - Raises `ProjectNotFoundError` for missing project.
 - `create_project_with_key(name: str, pem: str) -> tuple[Project, PublicKey]`
 
   - Raises `ProjectNameError`: If name is invalid.
@@ -71,20 +59,52 @@ Contains two functions:
 
   Raises `PublicKeyInvalidError` for invalid key.
 
+## project_repo
+
+- `read_project(id: UUID) -> Project`
+
+  Raises `ProjectNotFoundError` for missing project
+- `delete_project(id: UUID) -> Project`
+
+  Raises `ProjectNotFoundError` for missing project
+- `create_project_with_key(name: str, pem: str) -> tuple[Project, PublicKey]`
+
+  - Raises `ProjectNameError`: If name is invalid.
+  - Raises `PublicKeyDuplicateError`: If PEM is already used.
+- `create_key(project_id: UUID, pem: str) -> PublicKey`
+
+  - Raises `PublicKeyDuplicateError`: If PEM is already used.
+  - Raises `ProjectNotFoundError` for missing project.
+- `read_key(id: UUID) -> PublicKey`
+
+  Raises `PublicKeyNotFoundError` for empty row
+- `read_first_keys(project_id: UUID, size: int) -> list[PublicKey]`
+- `read_next_keys(project_id: UUID, size: int, last_time: datetime) -> list[PublicKey]`
+- `delete_key(id: UUID, project_id: UUID) -> PublicKey`
+
+  Raises `PublicKeyNotFoundError` for missing key
+- `to_project(row: sqlite3.Row | None) -> Project`
+
+  Raises `ProjectNotFoundError` for empty row
+- `to_public_key(row: sqlite3.Row | None) -> PublicKey`
+
+  Raises `PublicKeyNotFoundError` for empty row
+
 ## ProjectError
-...
+General parent error class for other more specific errors.
 
 ## ProjectNotFoundError
-...
-
-## ProjectTokenError
-...
-
-## ProjectTokenKeyIdInvalidError
-...
-
-## ProjectTokenKeyIdNotFoundError
-...
+Project was not found.
 
 ## PublicKeyNotFoundError
-...
+Public key was not found
+
+## ProjectTokenError
+Raised when decoding a private key JWT resulted in jwt.InvalidTokenError.
+
+## ProjectTokenKeyIdInvalidError
+Raised when "kid", public key ID, from private key JWT is found to be invalid UUID.
+
+## ProjectTokenKeyIdNotFoundError
+Raised when "kid", public key ID, is not found from private key JWT.
+
