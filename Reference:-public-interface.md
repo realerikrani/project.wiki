@@ -53,9 +53,23 @@ Contains two functions:
   
   Returns list of keys and next page's token data if there exists a next page
 - `read_key_by_token(token: str) -> PublicKey`
+
+  - Raises `ProjectTokenKeyIdInvalidError`: token had an invalid "kid"
+  - Raises `ProjectTokenError`: token could not be decoded
+  - Raises `ProjectTokenKeyIdNotFoundError`: token "kid" did not exist
+  - Raises `PublicKeyNotFoundError`: token's key was not in the db
 - `create_key(project_id: UUID, pem: str) -> PublicKey`
+
+  - Raises `PublicKeyDuplicateError`: If PEM is already used.
+  - Raises `PublicKeyInvalidError` for invalid key.
 - `create_project_with_key(name: str, pem: str) -> tuple[Project, PublicKey]`
+
+  - Raises `ProjectNameError`: If name is invalid.
+  - Raises `PublicKeyInvalidError`: If PEM is invalid.
+  - Raises `PublicKeyDuplicateError`: If PEM is already used.
 - `validate_public_key(pem_data: str) -> None`
+
+  Raises `PublicKeyInvalidError` for invalid key.
 
 ## ProjectError
 ...
