@@ -8,4 +8,5 @@
 * Reference
     * [HTTP API](https://github.com/realerikrani/project/wiki/Reference:-API)
     * [Python library public interface](https://github.com/realerikrani/project/wiki/Reference:-public-interface)
+    * [Database classes](https://github.com/realerikrani/project/wiki/Reference:-database-classes)
 * Explanation
