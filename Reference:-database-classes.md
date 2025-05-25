@@ -1,5 +1,6 @@
 ```mermaid
 classDiagram
+    direction LR
     project -- public_key
     class project{
         String name
