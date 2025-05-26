@@ -92,6 +92,7 @@ after which you should see an output similar to this:
 }
 ```
 
+Remember these values. If you want, save them in a note.
 With the two ids from the response, [generate a private key JWT](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-Generate-Private-Key-JWT), save it to a file "jwt.txt" without a trailing newline character at the end of the file and change the "conf.txt" to look like this:
 
 ```bash
@@ -146,3 +147,35 @@ You should see the new public key's ID
 ```json
 {"kid":"2db865d1-d14b-4f2d-b905-86cad6b591ee"}
 ```
+
+Update the "conf.txt" to contain
+
+```bash
+variable host=http://127.0.0.1:8080
+expand-variable publicKey@pubkey1.pem
+expand-variable publicKeyNew@pubkey2.pem
+expand-variable bearerToken@jwt.txt
+expand-header="Authorization: Bearer {{bearerToken}}"
+```
+
+and call 
+
+
+```bash
+curl -K conf.txt --expand-url "{{host}}/keys?page_size=2"
+```
+
+should show you now two results.
+
+Let's delete the original key by providing its ID in the URL:
+
+```bash
+curl -X DELETE -K conf.txt --expand-url "{{host}}/keys/390f32ea-60b7-46d3-93f2-868d0f7baecb"
+```
+
+You should see the response with the delete key id
+
+```json
+{"kid":"390f32ea-60b7-46d3-93f2-868d0f7baecb"}
+```
+
