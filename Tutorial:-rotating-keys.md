@@ -191,3 +191,33 @@ and witness the error response confirming that what you did was successful. The 
 {"errors":[{"code":"KEY_MISSING","message":"Key not found for 'kid'"}]}
 ```
 
+As a final step, update "conf.txt" to be
+
+```bash
+variable host=http://127.0.0.1:8080
+expand-variable bearerToken@jwt.txt
+expand-header="Authorization: Bearer {{bearerToken}}"
+```
+
+then [generate a private key JWT](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-Generate-Private-Key-JWT) this time using key2.pem for signing and pubkey2.pem's registration ID. As a result,
+
+```bash
+curl -K conf.txt --expand-url "{{host}}/keys?page_size=2"
+``
+
+returns you a result with only one key, which is the second key
+
+```json
+{
+    "keys": [
+        {
+            "created_at": "2025-05-26T16:41:45.952365+00:00",
+            "id": "2db865d1-d14b-4f2d-b905-86cad6b591ee",
+            "pem": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAo5T91gCmJKpk66i7kjMm\nCYOV3rE0eC9MstPOgBbxmwRf9KyzR+SbkPaMgZZtoPm5YyIqrIk2HSuIcbHIJyI2\n1Lvt2hmuqpohTbi3qzu2siOM6vBs5wXPxqUF9NsxJfYXyFikX/ixDUg05av2jWtN\nqz5ymxHQBCFwE3vSnxzo84TMMGU8VVZ7msvoeou5+FUQUhbd7ULSsIZblxc/iB6G\nnL607tG0s3xXFkQ0lJzHflw0NYdyyMg4mNbpXiVi74xv5vzThoZ1Zavipa7hzamO\nejoWar0hPuWOCxirEG6U41P8qxgcsxsodoHwDB9pxXcVDLY59sFkn24lUzHMhNRf\n781E0SOVelAlfMCP3/Q6SnTi37jZwDo2YmJjMJgyiAXL35jQ9ADdXb6BcXm3Ip6H\nB7onmGg3RdFG4r/9ZccusxyC7Bn3Uy+6XtvoCzwvH5XQHhNSfDGj4Hc+GjoNn9PW\nWvD//qY34MSlWRGf66CdrHffw2hCFjhGHcBs4QAAe9GBXpQDg8uGY0GQAMEqpeL4\nSPehVqIuay/KgwI6rnAADlSYIcqpwRRLsO1lCIu61SWeZZzUnanRFSyg6wjbwHYY\nblBqMBzVEdUtw84eLu8dnDQyB0C4cfDIzM+rQslhTFNTlVnLw18XNZD5VIoVVJo4\nvFA+yiaxXN4nfmtzsdjFd3sCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+            "project_id": "f456b61b-ddac-4059-8fb4-346aadac614e"
+        }
+    ],
+    "next_page_token": null
+}
+```
+
