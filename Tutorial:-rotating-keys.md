@@ -2,7 +2,7 @@ You're going to run the project locally and get the experience of creating new k
 
 ## Prerequisites
 
-Let's create an fresh empty folder called "rotate".
+Let's create a fresh empty folder called "rotate".
 
 ```bash
 mkdir rotate
@@ -35,3 +35,17 @@ WARNING: This is a development server. Do not use it in a production deployment.
  * Running on http://127.0.0.1:8080
 Press CTRL+C to quit
 ```
+
+Keep that terminal open. Next to it, open another terminal or a terminal tab. In it, let's create a configuration file for [curl](https://curl.se).
+
+```bash
+vim conf.txt
+```
+
+with content
+
+```bash
+variable host=http://127.0.0.1:8080
+```
+
+
