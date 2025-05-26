@@ -1,3 +1,5 @@
+See the [SQL reference](https://github.com/realerikrani/project/blob/main/src/realerikrani/project/db.py).
+
 ```mermaid
 classDiagram
     direction LR
