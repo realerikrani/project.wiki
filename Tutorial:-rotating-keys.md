@@ -1,4 +1,5 @@
 You're going to run the project locally and get the experience of creating new keys and deleting old ones.
+The ability to rotate keys is useful when for example a private key might have accessed by a person who no longer should have access to the project.
 
 ## Prerequisites
 
@@ -89,4 +90,13 @@ after which you should see an output similar to this:
         "name": "Demo project name"
     }
 }
+```
+
+With the two ids from the response, [generate a private key JWT](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-Generate-Private-Key-JWT), save it to a file "jwt.txt" and change the "conf.txt" to look like this:
+
+```bash
+variable host=http://127.0.0.1:8080
+expand-variable publicKey@pubkey1.pem
+expand-variable bearerToken@jwt.txt
+expand-header="Authorization: Bearer {{bearerToken}}"
 ```
