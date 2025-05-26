@@ -48,4 +48,7 @@ with content
 variable host=http://127.0.0.1:8080
 ```
 
+## Creating keys
+
+Create a key1.pem and pubkey1.pem based on ["How-to-guide: generate RSA key pair"](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-generate-RSA-key-pair).
 
