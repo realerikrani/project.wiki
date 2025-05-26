@@ -82,7 +82,7 @@ curl -K conf.txt --expand-url "{{host}}/projects"
 
 after which you should see an output similar to this:
 
-```bash
+```json
 {
     "kid": "390f32ea-60b7-46d3-93f2-868d0f7baecb",
     "project": {
@@ -92,7 +92,7 @@ after which you should see an output similar to this:
 }
 ```
 
-With the two ids from the response, [generate a private key JWT](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-Generate-Private-Key-JWT), save it to a file "jwt.txt" and change the "conf.txt" to look like this:
+With the two ids from the response, [generate a private key JWT](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-Generate-Private-Key-JWT), save it to a file "jwt.txt" without a trailing newline character at the end of the file and change the "conf.txt" to look like this:
 
 ```bash
 variable host=http://127.0.0.1:8080
@@ -109,7 +109,7 @@ curl -K conf.txt --expand-url "{{host}}/keys?page_size=1"
 
 should give back one key similar to
 
-```bash
+```json
 {
     "keys": [
         {
@@ -121,4 +121,28 @@ should give back one key similar to
     ],
     "next_page_token": null
 }
+```
+
+Good. Next imagine that you no longer want to use the key and you need to register a new one. Let's do it. First reference and use the new key in "conf.txt".
+
+```bash
+variable host=http://127.0.0.1:8080
+expand-variable publicKey@pubkey1.pem
+expand-variable publicKeyNew@pubkey2.pem
+expand-variable bearerToken@jwt.txt
+expand-header="Authorization: Bearer {{bearerToken}}"
+expand-json "{\"public_key\": \"{{publicKeyNew:json}}\"}"
+```
+
+and then register the new key by calling
+
+
+```bash
+curl -K conf.txt --expand-url "{{host}}/keys"
+```
+
+You should see the new public key's ID
+
+```json
+{"kid":"2db865d1-d14b-4f2d-b905-86cad6b591ee"}
 ```
