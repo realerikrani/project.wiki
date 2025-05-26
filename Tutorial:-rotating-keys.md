@@ -100,3 +100,25 @@ expand-variable publicKey@pubkey1.pem
 expand-variable bearerToken@jwt.txt
 expand-header="Authorization: Bearer {{bearerToken}}"
 ```
+
+Calling the registered keys API endpoint
+
+```bash
+curl -K conf.txt --expand-url "{{host}}/keys?page_size=1"
+```
+
+should give back one key similar to
+
+```bash
+{
+    "keys": [
+        {
+            "created_at": "2025-05-26T16:08:28.614973+00:00",
+            "id": "390f32ea-60b7-46d3-93f2-868d0f7baecb",
+            "pem": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAydY2620cZQSL081LfNWC\nuITcsCP+sqHavdn/r8bxqpTL1RoG6viTSqeAjYpUKXV3hS2OKzVTGMc43KVrd8yU\nhkkGTlOhsLMvLDkAdTJ7mArfy3K5+Y4j4OdWRF/6gz77sBDoE2xKTIHv2oRaJmPu\nTmldX0opv0FfuLA6bkwnplXH6igu2L3VYs8Xp1vClhmBUErzWahR3v8SuvEh9FRA\nPRpnmccuAoj2F/XMKA2223enV+rLOcSXDetMnHAQLw1EG+WMoTPGzoad3B6WMcgJ\n3lsPvqvLE85LiFNhzB/ZYodTWyngdDfJLGFGe/PzILIAsM9bOioTYHyUetqtKcqy\nIZP+w9O5N/PJB4UzHClsO6wREon7Bv0K/XATKa/pwCabNEind/1TPb2+4NQJJEEF\nNoNyCxuBZVfovvFT8t2NGmy0Gg4kkS6gVgmjqEDjI35DCPTpSuRYttsTOR2qE1kI\n3llcZU6FBO3iMvE4h5CRbQF7QxNRgeymC3Maj3hHOi/djDj11024FhV+JKjOP0x4\ntB7vSwak1+1oR3hXAbsZ+gmMLPCR2wWd2Ccv5rHSuyCEcGpFrirKuWhirQoE3nm0\nrBDD+PwcP/o9p07Xv3NDCcpJoRyYNGeVn1dQeR13LCArn1U1sHbDs3rfQH7LOSF7\nOr1zwidJuVwI4wmp2rUffmUCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+            "project_id": "f456b61b-ddac-4059-8fb4-346aadac614e"
+        }
+    ],
+    "next_page_token": null
+}
+```
