@@ -26,7 +26,7 @@ if __name__ == "__main__":
         jwt.encode(
             payload={
                 "iat": datetime.now(tz=UTC),
-                "exp": datetime.now(tz=UTC) + timedelta(minutes=5),
+                "exp": datetime.now(tz=UTC) + timedelta(minutes=15),
                 "iss": str(project_id),
             },
             key=private_key,
