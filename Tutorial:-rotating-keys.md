@@ -173,9 +173,21 @@ Let's delete the original key by providing its ID in the URL:
 curl -X DELETE -K conf.txt --expand-url "{{host}}/keys/390f32ea-60b7-46d3-93f2-868d0f7baecb"
 ```
 
-You should see the response with the delete key id
+You should see the response with the deleted key id
 
 ```json
 {"kid":"390f32ea-60b7-46d3-93f2-868d0f7baecb"}
+```
+
+🎉 The original key has been deleted. Call
+
+```bash
+curl -K conf.txt --expand-url "{{host}}/keys?page_size=2"
+```
+
+and witness the error response confirming that what you did was successful. The original key is no longer registered.
+
+```json
+{"errors":[{"code":"KEY_MISSING","message":"Key not found for 'kid'"}]}
 ```
 
