@@ -199,7 +199,7 @@ expand-variable bearerToken@jwt.txt
 expand-header="Authorization: Bearer {{bearerToken}}"
 ```
 
-then [generate a private key JWT](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-Generate-Private-Key-JWT) this time using key2.pem for signing and pubkey2.pem's registration ID. As a result,
+then [generate a private key JWT](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-Generate-Private-Key-JWT) this time using key2.pem for signing and pubkey2.pem's registration ID. Save the generated JWT in jwt.txt. In conclusion ,
 
 ```bash
 curl -K conf.txt --expand-url "{{host}}/keys?page_size=2"
