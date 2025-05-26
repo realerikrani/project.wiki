@@ -50,6 +50,43 @@ variable host=http://127.0.0.1:8080
 
 ## Creating keys
 
-Create a key1.pem and pubkey1.pem based on ["How-to-guide: generate RSA key pair"](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-generate-RSA-key-pair).
-Repeat the steps to create key2.pem and pubkey2.pem too.
+Create 
 
+* key1.pem
+* pubkey1.pem 
+
+based on ["How-to-guide: generate RSA key pair"](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-generate-RSA-key-pair).
+Repeat the steps to create 
+
+* key2.pem
+* pubkey2.pem 
+
+too.
+
+## Using and rotating the keys
+
+Update your `conf.txt` file to contain reference to the first key pair's public key. On the final line have the payload for creating a project and registering a key.
+
+```bash
+variable host=http://127.0.0.1:8080
+expand-variable publicKey@pubkey1.pem
+expand-json "{\"public_key\": \"{{publicKey:json}}\", \"name\": \"Demo project name\"}"
+```
+
+Make the HTTP request
+
+```bash
+curl -K conf.txt --expand-url "{{host}}/projects"
+```
+
+after which you should see an output similar to this:
+
+```bash
+{
+    "kid": "390f32ea-60b7-46d3-93f2-868d0f7baecb",
+    "project": {
+        "id": "f456b61b-ddac-4059-8fb4-346aadac614e",
+        "name": "Demo project name"
+    }
+}
+```
