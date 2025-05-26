@@ -1,4 +1,5 @@
 * Tutorials
+    * [Rotating keys](https://github.com/realerikrani/project/wiki/Tutorial:-rotating-keys)
 * How-to guides
     * [Generate RSA key pair](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-generate-RSA-key-pair)
     * [Copy public key as one line](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-copy-public-key-as-one-line)
