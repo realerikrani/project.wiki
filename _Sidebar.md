@@ -11,3 +11,4 @@
     * [Python library public interface](https://github.com/realerikrani/project/wiki/Reference:-public-interface)
     * [Database classes](https://github.com/realerikrani/project/wiki/Reference:-database-classes)
 * Explanation
+    * [About API authentication](https://github.com/realerikrani/project/wiki/Explanation:-about-API-authentication)
