@@ -1,1 +1,3 @@
-TODO
+This project protects API endpoints via requiring the HTTP request maker to include an authorization header with a signed private key JWT. The public key used for verifying the signature has been shared with the server beforehand. The private key used for signing shall be kept in a secure place such as a user's computer or a server and never shared with anyone. Front-end applications cannot keep secrets and therefore should not be used for storing any private keys.
+
+A nice thing about the key-based approach is the fact that the running server of this project does not need to store any authorization-related secrets since the private key is controlled by the users somewhere else.
