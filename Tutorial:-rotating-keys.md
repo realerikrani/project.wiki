@@ -1,5 +1,5 @@
 You're going to run the project locally and get the experience of creating new keys and deleting old ones.
-The ability to rotate keys is useful when for example a private key might have accessed by a person who no longer should have access to the project.
+The ability to rotate keys is useful when for example a private key might have been accessed by a person who no longer should have access to the project.
 
 ## Prerequisites
 
