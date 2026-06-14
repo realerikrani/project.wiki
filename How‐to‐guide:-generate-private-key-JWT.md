@@ -2,7 +2,7 @@
 1. Create a python virtual environment.
 2. Install external library [PyJWT](https://pyjwt.readthedocs.io/en/stable/installation.html#cryptographic-dependencies-optional) with [Cryptography](https://cryptography.io/en/latest)
 ```bash
-pip install "PyJWT[crypto]"
+pip install --only-binary=:all: "PyJWT[crypto]"
 ```
 3. Create a Python file
 ```py
