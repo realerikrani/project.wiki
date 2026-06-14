@@ -19,3 +19,17 @@ openssl genrsa -out key.pem 4096
 ```bash
 openssl rsa -in key.pem -pubout -out pubkey.pem
 ```
+
+----
+Alternatively, 
+
+1. Generate an encrypted key file "key.pem.enc"
+```bash
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -aes-256-cbc -out key.pem.enc
+```
+2. Extract public key file "pubkey.pem"
+```bash
+openssl rsa -in key.pem.enc -pubout -out pubkey.pem
+```
+
+
