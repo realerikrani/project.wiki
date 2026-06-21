@@ -20,7 +20,7 @@ def zero_bytearray(b: bytearray):
 
 if __name__ == "__main__":
     enc_pem_path = input("Enter path of encrypted private PEM file: ").strip()
-    pem_bytes = Path(enc_pem_path).read_bytes()
+    pem_bytes = bytearray(Path(enc_pem_path).read_bytes())
 
     passphrase = getpass.getpass("Enter PEM passphrase: ")
     pass_bytes = passphrase.encode("utf-8")
@@ -31,8 +31,6 @@ if __name__ == "__main__":
         password=pass_bytes,
     )
 
-    # try to clear passphrase material
-    zero_bytearray(bytearray(pass_bytes))
     passphrase = None
     pass_bytes = None
 
@@ -57,7 +55,6 @@ if __name__ == "__main__":
         )
         print(token)
     finally:
-        # attempt to remove references to the private key object
         private_key_obj = None
         pem_bytes = None
 
