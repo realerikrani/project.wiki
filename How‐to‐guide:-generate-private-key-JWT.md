@@ -14,10 +14,6 @@ from uuid import UUID, uuid4
 import jwt
 from cryptography.hazmat.primitives import serialization
 
-def zero_bytearray(b: bytearray):
-    for i in range(len(b)):
-        b[i] = 0
-
 if __name__ == "__main__":
     enc_pem_path = input("Enter path of encrypted private PEM file: ").strip()
     pem_bytes = bytearray(Path(enc_pem_path).read_bytes())
