@@ -5,7 +5,8 @@ from realerikrani.project import *  # Or specific item from below
 ```
 
 ## Project
-The central class. Things people work on. Has a name and an ID.
+The central class. Things people work on. Has an ID, a name, and a
+`created_at_us` creation timestamp in microseconds since the Unix epoch.
 
 ## PublicKey
 The class for associating a PEM-format public key with a project to verify the signatures of authorization tokens that protected endpoints  require.
@@ -14,6 +15,15 @@ The class for associating a PEM-format public key with a project to verify the s
 ## register_project
 `register_project(app: Flask) -> Flask`
 The function that takes in Flask app as an argument and returns it back with "/projects" and "/keys" blueprints, custom error handling and datetime-to-isoformat JSON fields converter.
+
+## register_project_with_trusted_system_endpoints
+`register_project_with_trusted_system_endpoints(app: Flask) -> Flask`
+
+Import from `realerikrani.project.app`. Registers the usual project and key
+routes plus the trusted-system endpoints under `/system`. It reads the public
+key from `$CREDENTIALS_DIRECTORY/system-key` during registration. The variable
+must name an existing directory containing a non-empty PEM-encoded RSA public
+key. See the [setup guide](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-enable-trusted-system-endpoints).
 
 ## bearer_extractor
 Contains two functions:
@@ -39,6 +49,10 @@ Contains two functions:
 - `read_keys(project_id: UUID, page_size: int, data: list[tuple[str, Any]]) -> tuple[list[PublicKey], list[tuple[str, Any]] | None]`
   
   Returns list of keys and next page's token data if there exists a next page
+- `read_projects(group_id: UUID, page_size: int, data: list[tuple[str, Any]]) -> tuple[list[Project], list[tuple[str, Any]] | None]`
+
+  Returns projects in a group and next-page token data when another page
+  exists. This service function supports the trusted-system project-list route.
 - `read_key_by_token(token: str) -> PublicKey`
 
   - Raises `ProjectTokenKeyIdInvalidError`: token had an invalid "kid"
@@ -80,6 +94,10 @@ Contains two functions:
   Raises `PublicKeyNotFoundError` for empty row
 - `read_first_keys(project_id: UUID, size: int) -> list[PublicKey]`
 - `read_next_keys(project_id: UUID, size: int, last_time: datetime) -> list[PublicKey]`
+- `read_first_projects(group_id: UUID, size: int) -> list[Project]`
+- `read_next_projects(group_id: UUID, size: int, last_created_at_us: int, last_id: UUID) -> list[Project]`
+- `add_project_to_group(group_id: UUID, project_id: UUID) -> None`
+- `delete_project_from_group(group_id: UUID, project_id: UUID) -> None`
 - `delete_key(id: UUID, project_id: UUID) -> PublicKey`
 
   Raises `PublicKeyNotFoundError` for missing key
@@ -107,4 +125,3 @@ Raised when "kid", public key ID, from private key JWT is found to be invalid UU
 
 ## ProjectTokenKeyIdNotFoundError
 Raised when "kid", public key ID, is not found from private key JWT.
-
