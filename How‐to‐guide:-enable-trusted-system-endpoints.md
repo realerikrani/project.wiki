@@ -10,20 +10,30 @@ for trusted backend integrations, not browser clients.
    existing [RSA key-pair guide](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-generate-RSA-key-pair)
    describes how to create an encrypted private key and its public key. Do not
    reuse a project's management key.
-2. Make the public key PEM available to the API server as a file named
-   `system-key` inside the directory named by `CREDENTIALS_DIRECTORY`. For
-   example, for a local development setup:
+2. Choose a stable key ID of 1–64 characters. IDs may contain letters, digits,
+   `.`, `_`, and `-`. For example: `trusted-system-2026`.
+3. Put the public-key PEM somewhere protected and create
+   `$CREDENTIALS_DIRECTORY/system-keyring` as a JSON object mapping IDs to PEM
+   paths:
 
    ```bash
    mkdir -p ./credentials
-   cp pubkey.pem ./credentials/system-key
+   cp pubkey.pem ./credentials/trusted-system-2026-public.pem
+   cat > ./credentials/system-keyring <<'JSON'
+   {
+     "trusted-system-2026": "trusted-system-2026-public.pem"
+   }
+   JSON
    export CREDENTIALS_DIRECTORY="$PWD/credentials"
    ```
 
-   The server reads this public key when the Flask application is registered.
-   Set the environment variable before creating the app. Keep the matching
-   private key with the trusted service that makes the requests; the API server
-   only needs the public key.
+   Absolute public-key paths are supported for production. Relative paths are
+   resolved from the directory containing `system-keyring` and may not escape
+   that directory. RSA public keys must be valid 2048–8192-bit keys. The keyring
+   and all public keys are validated when the Flask application is registered.
+
+   Keep the matching private key with the trusted service that makes requests;
+   the API server only needs the public-key files.
 3. Register the Flask application with the trusted-system endpoints:
 
    ```py
@@ -36,14 +46,19 @@ for trusted backend integrations, not browser clients.
    ```
 
    This registers the regular project and key routes as well as the routes
-   under `/system`. If `CREDENTIALS_DIRECTORY` is missing, the file cannot be
-   read, or `system-key` is empty, application registration fails.
+   under `/system`. If `CREDENTIALS_DIRECTORY` is missing, `system-keyring`
+   cannot be read, or an entry or public key is invalid, application
+   registration fails.
+
+   The keyring is loaded at application startup. Restart or re-register the
+   application after changing it.
 
 ## Create a system JWT
 
 The trusted service signs a short-lived JWT using the matching private key.
-The token must use RS256 and issuer `system`; it does not use a project's key
-ID (`kid`).
+The token must use RS256, issuer `system`, and a JWT header `kid` whose value
+exactly matches an ID in `system-keyring`. The receiver does not select a
+fallback key.
 
 Install PyJWT with its cryptographic dependencies if it is not already
 available:
@@ -76,6 +91,7 @@ token = jwt.encode(
     },
     private_key,
     algorithm="RS256",
+    headers={"kid": "trusted-system-2026"},
 )
 print(token)
 ```
@@ -130,3 +146,26 @@ curl -X DELETE \
 ```
 
 For query and response details, see the [HTTP API reference](https://github.com/realerikrani/project/wiki/Reference:-API).
+
+## Rotate the trusted-system key
+
+A normal rotation has overlapping trust:
+
+1. Generate a new RSA key pair and choose a new, unique key ID.
+2. Add the new public-key PEM path to `system-keyring`, keeping the old entry.
+3. Restart or re-register the API application.
+4. Configure the trusted signer with the replacement private key and matching
+   `kid`. Verify a trusted-system request succeeds.
+5. Remove the old entry from `system-keyring`, restart or re-register the API
+   application, and verify that a JWT signed with the old private key is
+   rejected.
+
+The receiver has no active-key flag: every keyring entry is trusted, and JWT
+verification selects a public key only through the exact JWT `kid`.
+
+If the signing private key is compromised, do not use it to authorize replacing
+itself. The replacement is an emergency deployment operation performed by an
+authorized operator using protected deployment tooling. Coordinate removing the
+old key ID from the receiver and installing the replacement signer credentials,
+because trusted-system requests fail during the cutover until the `kid` and
+private key match the new receiver entry.

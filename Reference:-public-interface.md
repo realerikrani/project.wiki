@@ -20,10 +20,12 @@ The function that takes in Flask app as an argument and returns it back with "/p
 `register_project_with_trusted_system_endpoints(app: Flask) -> Flask`
 
 Import from `realerikrani.project.app`. Registers the usual project and key
-routes plus the trusted-system endpoints under `/system`. It reads the public
-key from `$CREDENTIALS_DIRECTORY/system-key` during registration. The variable
-must name an existing directory containing a non-empty PEM-encoded RSA public
-key. See the [setup guide](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-enable-trusted-system-endpoints).
+routes plus the trusted-system endpoints under `/system`. It reads
+`$CREDENTIALS_DIRECTORY/system-keyring` during registration. The keyring is a
+JSON object mapping trusted key IDs to RSA public-key PEM file paths. Key IDs
+must contain 1–64 letters, digits, `.`, `_`, or `-`; relative paths are confined
+to the keyring directory, while absolute paths are allowed. Every entry is
+validated at startup. See the [setup guide](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-enable-trusted-system-endpoints).
 
 ## bearer_extractor
 Contains two functions:

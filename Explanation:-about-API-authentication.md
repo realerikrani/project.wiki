@@ -8,17 +8,19 @@ The trusted-system endpoints use a second key pair and a different trust
 boundary from project authentication. A project JWT proves control of a
 project's registered management key and is checked against that project's
 public-key records. A trusted-system JWT is signed by a trusted integration's
-private key and verified against the server's `system-key` public key. It must
-have issuer `system` and use RS256; it does not use a project ID or key ID.
+private key and verified against an exact key-ID entry in the server's
+`system-keyring`. It must have issuer `system`, use RS256, and carry a `kid`
+that exactly names one of the public-key files in the keyring.
 
 Possession of the trusted-system private key authorizes listing projects in
 groups and changing project-to-group membership across the service. Treat it
 as a privileged service credential: keep it in a trusted backend, protect and
 back it up appropriately, and never distribute it to browser applications or
-store it with project-specific management keys. The server loads the public
-key from `$CREDENTIALS_DIRECTORY/system-key` when the trusted-system routes
-are registered. After changing that public key, restart/re-register the
-application so it loads the replacement key.
+store it with project-specific management keys. The server loads key-ID-to-file
+mappings from `$CREDENTIALS_DIRECTORY/system-keyring` when the trusted-system
+routes are registered. It trusts every entry in that ring; there is no separate
+active-key flag. After changing the ring, restart/re-register the application
+so it loads the replacement public-key files.
 
 For setup and example requests, see the
 [trusted-system endpoint guide](https://github.com/realerikrani/project/wiki/How%E2%80%90to%E2%80%90guide:-enable-trusted-system-endpoints).

@@ -6,9 +6,25 @@
 These endpoints are registered only when the Flask application uses
 `register_project_with_trusted_system_endpoints`. Each request requires an
 `Authorization: Bearer <JWT>` header. The JWT must use RS256, have issuer
-`system`, and be signed by the private key corresponding to the server's
-`system-key` public key. It is separate from project management JWTs and does
-not require a project `kid`.
+`system`, and include a `kid` header that exactly matches one entry in
+`$CREDENTIALS_DIRECTORY/system-keyring`. The receiver verifies it with the PEM
+file mapped by that key ID.
+
+The keyring is a JSON object such as:
+
+```json
+{
+  "trusted-system-2026": "/run/credentials/trusted-system-2026-public.pem"
+}
+```
+
+Every keyring entry is trusted. Missing, malformed, or unknown `kid` values are
+rejected; the receiver does not fall back to another key. Relative PEM paths are
+resolved from the keyring file's directory and may not escape it; absolute
+paths are allowed. The ring is loaded at application startup.
+
+Trusted-system JWTs are separate from project management JWTs. Project JWTs
+use project key IDs, while trusted-system JWTs use system keyring IDs.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
